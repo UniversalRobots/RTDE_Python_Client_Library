@@ -21,11 +21,40 @@
 # ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 # (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 # SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+import io
+import os
+
 from setuptools import setup
+
+here = os.path.abspath(os.path.dirname(__file__))
+with io.open(os.path.join(here, "README.md"), encoding="utf-8") as readme:
+    long_description = readme.read()
 
 setup(
     name="UrRtde",
     packages=["rtde"],
     version="2.8.4",
     description="Real-Time Data Exchange (RTDE) python client + examples",
+    long_description=long_description,
+    long_description_content_type="text/markdown",
+    author="Universal Robots A/S",
+    url="https://github.com/UniversalRobots/RTDE_Python_Client_Library",
+    project_urls={
+        "Documentation": "https://docs.universal-robots.com/tutorials/communication-protocol-tutorials/rtde-guide.html",
+        "Source": "https://github.com/UniversalRobots/RTDE_Python_Client_Library",
+        "Issues": "https://github.com/UniversalRobots/RTDE_Python_Client_Library/issues",
+    },
+    license="BSD-3-Clause",
+    python_requires=">=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*, !=3.4.*, !=3.5.*",
+    keywords=["universal robots", "ur", "rtde", "robotics", "real-time data exchange"],
+    classifiers=[
+        "Intended Audience :: Developers",
+        "Intended Audience :: Science/Research",
+        "Operating System :: OS Independent",
+        "Programming Language :: Python :: 2",
+        "Programming Language :: Python :: 2.7",
+        "Programming Language :: Python :: 3",
+        "Topic :: Scientific/Engineering",
+        "Topic :: Software Development :: Libraries :: Python Modules",
+    ],
 )
