@@ -120,6 +120,24 @@ cd examples
 ./record.py --host controller --frequency 10 --verbose
 ```
 
+# Publishing to PyPI
+The [Python package workflow](https://github.com/UniversalRobots/RTDE_Python_Client_Library/blob/main/.github/workflows/python-package.yml) builds the sdist and wheel
+(`python -m build`), checks them with `twine check --strict` and runs the tests against the installed wheel
+on every pull request.
+The [publish workflow](https://github.com/UniversalRobots/RTDE_Python_Client_Library/blob/main/.github/workflows/publish.yml) uploads them to PyPI as `urrtde` when a GitHub release is published.
+It uses [trusted publishing](https://docs.pypi.org/trusted-publishers/), so no API token is stored in the repository.
+One-time setup:
+1. On PyPI, add a pending trusted publisher for project `urrtde`:
+owner `UniversalRobots`, repository `RTDE_Python_Client_Library`, workflow `publish.yml`, environment `pypi`.
+2. On GitHub, create the `pypi` environment (Settings -> Environments), optionally with required reviewers.
+3. Set the repository variable `PYPI_PUBLISH` to `true` (Settings -> Secrets and variables -> Actions -> Variables).
+
+To release, update the version in both `setup.py` and `pom.xml`, then publish a GitHub release tagged `v<version>`.
+Users can then install the library with:
+```bash
+pip install urrtde
+```
+
 # Contributor guidelines
 Code is formatted with [black](https://github.com/psf/black).
 Run code formatter before submitting pull request.
@@ -127,4 +145,10 @@ Run code formatter before submitting pull request.
 ```bash
 # open project in devcontainer
 python -m black .
+```
+
+Tests run offline against a fake RTDE controller (no robot or simulator needed):
+```bash
+pip install -e . pytest
+python -m pytest tests
 ```
